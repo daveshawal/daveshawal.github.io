@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日大赛_赛事赛程与榜单_参赛攻略与作品点评</title>
+<meta name="description" content="每日大赛是每日开赛的线上创作与技能竞赛聚合平台，提供赛程日历、当日榜单、赛道分类、评审规则解读与参赛作品点评，适合创作者、参赛选手和围观观众查阅。">
+<meta name="keywords" content="赛事日历,创作赛道,评审规则,当日榜单,参赛攻略">
+<style>
+:root{
+  --bg:#0d1016;
+  --bg-soft:#12161f;
+  --panel:#161b26;
+  --panel-2:#1c2230;
+  --line:#262e3d;
+  --line-soft:#1f2634;
+  --text:#e8ecf4;
+  --text-2:#a7b1c2;
+  --text-3:#78849a;
+  --brand:#ff6a3d;
+  --brand-2:#ffb02e;
+  --accent:#4ec9ff;
+  --accent-2:#7ee0b8;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --container:1320px;
+  --annc-h:38px;
+  --head-h:64px;
+  --offset:calc(var(--annc-h) + var(--head-h) + 14px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 520px at 82% -8%, rgba(255,106,61,.16), transparent 62%),
+    radial-gradient(900px 480px at 6% 0%, rgba(78,201,255,.11), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding-left:1.15em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+section[id],div[id]{scroll-margin-top:var(--offset)}
+
+/* ============ 吸顶公告条 + 页头 ============ */
+.sticky-wrap{position:sticky;top:0;z-index:60}
+.annc{
+  height:var(--annc-h);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(90deg,#3a1a10,#5a2412 45%,#3a1a10);
+  border-bottom:1px solid #6b2f19;
+  font-size:13px;color:#ffd9c8;
+  padding:0 14px;text-align:center;
+  overflow:hidden;
+}
+.annc .dot{width:7px;height:7px;border-radius:50%;background:var(--brand-2);flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,176,46,.18)}
+.annc b{color:#fff}
+.annc a{color:#ffb99e;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+.header{
+  height:var(--head-h);
+  background:rgba(13,16,22,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{
+  max-width:var(--container);margin:0 auto;height:100%;
+  padding:0 20px;display:flex;align-items:center;gap:22px;
+}
+.logo{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.logo-mark{width:34px;height:34px;flex:0 0 auto}
+.logo-text{font-size:19px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.logo-text em{font-style:normal;color:var(--brand)}
+.nav{display:flex;align-items:center;gap:4px;margin-left:6px;flex-wrap:wrap}
+.nav a{
+  padding:7px 11px;border-radius:8px;font-size:14px;color:var(--text-2);
+  transition:.16s;white-space:nowrap;
+}
+.nav a:hover{color:#fff;background:var(--panel-2)}
+.head-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:10px;padding:8px 15px;font-size:14px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.16s;white-space:nowrap;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#ff8a4d);color:#1a0c05;box-shadow:0 6px 18px rgba(255,106,61,.28)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text-2)}
+.btn-ghost:hover{color:#fff;border-color:#3c4658;background:var(--panel-2)}
+.menu-btn{display:none}
+
+/* ============ 主容器 & 三栏门户 ============ */
+.container{max-width:var(--container);margin:0 auto;padding:0 20px}
+.portal{
+  display:grid;
+  grid-template-columns:178px minmax(0,1fr) 250px;
+  gap:26px;
+  align-items:start;
+  padding:26px 0 10px;
+}
+
+/* ============ 首屏 ============ */
+.hero{
+  position:relative;overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:
+    radial-gradient(700px 320px at 88% 0%, rgba(255,176,46,.16), transparent 60%),
+    linear-gradient(160deg,#1a2030,#12161f 62%);
+  padding:34px 34px 30px;
+  margin-top:22px;
+  box-shadow:var(--shadow);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -60px -120px auto;width:340px;height:340px;
+  background:conic-gradient(from 210deg, rgba(255,106,61,.30), transparent 42%);
+  filter:blur(38px);pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:center}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;letter-spacing:.6px;color:var(--brand-2);
+  border:1px solid rgba(255,176,46,.35);background:rgba(255,176,46,.08);
+  padding:5px 12px;border-radius:999px;margin-bottom:16px;
+}
+h1{
+  font-size:clamp(30px,4.6vw,50px);
+  line-height:1.15;letter-spacing:-.5px;font-weight:900;
+  margin-bottom:16px;
+  background:linear-gradient(100deg,#fff 30%,#ffc793 78%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-desc{color:var(--text-2);font-size:15.5px;max-width:52ch;margin-bottom:22px}
+.hero-desc b{color:#ffd3bd;font-weight:600}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:18px}
+.hero-stats div{min-width:96px}
+.hero-stats strong{display:block;font-size:21px;font-weight:800;color:#fff;letter-spacing:.3px}
+.hero-stats span{font-size:12.5px;color:var(--text-3)}
+
+/* 首屏视觉：赛程环形图 */
+.hero-visual{display:flex;justify-content:center}
+.ring-wrap{position:relative;width:270px;height:270px}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:2px;
+}
+.ring-center b{font-size:32px;font-weight:900;letter-spacing:-1px;color:#fff;line-height:1.1}
+.ring-center span{font-size:12px;color:var(--text-3);letter-spacing:1px}
+.ring-center i{font-style:normal;font-size:11.5px;color:var(--brand-2);margin-top:5px}
+
+/* ============ 侧栏通用 ============ */
+.side-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:18px;
+}
+.side-title{
+  font-size:13px;font-weight:700;letter-spacing:1.2px;color:var(--text-3);
+  text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.side-title::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--brand)}
+.ch-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:2px}
+.ch-list a{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-radius:8px;font-size:14px;color:var(--text-2);transition:.15s;
+}
+.ch-list a:hover{background:var(--panel-2);color:#fff}
+.ch-list a .cnt{font-size:11.5px;color:var(--text-3);background:var(--bg-soft);border:1px solid var(--line-soft);padding:1px 7px;border-radius:999px}
+.ch-list a.active{background:rgba(255,106,61,.12);color:#ffb99e;border:1px solid rgba(255,106,61,.28)}
+.ch-list a.active .cnt{color:#ffb99e;border-color:rgba(255,106,61,.3);background:transparent}
+
+.rank-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px}
+.rank-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5}
+.rank-no{
+  flex:0 0 20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  font-size:11.5px;font-weight:800;background:var(--bg-soft);color:var(--text-3);border:1px solid var(--line-soft);
+}
+.rank-list li:nth-child(1) .rank-no{background:linear-gradient(135deg,#ff6a3d,#ffb02e);color:#1a0c05;border-color:transparent}
+.rank-list li:nth-child(2) .rank-no{background:#2c3646;color:#dfe6f2;border-color:#3b475c}
+.rank-list li:nth-child(3) .rank-no{background:#33291e;color:#e8bf8a;border-color:#4a3a29}
+.rank-list a{color:var(--text-2)}
+.rank-list a:hover{color:#fff}
+.rank-list .meta{display:block;font-size:11.5px;color:var(--text-3)}
+
+.update-feed{list-style:none;padding:0;display:flex;flex-direction:column;gap:11px}
+.update-feed li{font-size:13px;color:var(--text-2);line-height:1.55;padding-left:13px;position:relative}
+.update-feed li::before{
+  content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;
+  background:var(--accent-2);box-shadow:0 0 0 3px rgba(126,224,184,.14);
+}
+.update-feed time{display:block;font-size:11.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
+
+/* ============ 主栏板块 ============ */
+.block{margin-bottom:34px}
+.block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.block-head h2{
+  font-size:21px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:10px;
+}
+.block-head h2::before{
+  content:"";width:4px;height:19px;border-radius:2px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2));
+}
+.block-head p{font-size:13px;color:var(--text-3);max-width:60ch}
+.block-head .more{font-size:13px;color:var(--brand-2);white-space:nowrap}
+.block-head .more:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* 概览 */
+.overview{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;color:var(--text-2);font-size:14.5px;
+}
+.overview p+p{margin-top:12px}
+.overview b{color:#ffd3bd;font-weight:600}
+
+/* 精选卡片 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.18s;
+}
+.card:hover{transform:translateY(-3px);border-color:#39445a;box-shadow:var(--shadow)}
+.card-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg-soft)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:.35s}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-type{
+  position:absolute;left:9px;top:9px;font-size:11.5px;font-weight:700;
+  padding:3px 9px;border-radius:999px;background:rgba(13,16,22,.82);
+  color:var(--brand-2);border:1px solid rgba(255,176,46,.35);backdrop-filter:blur(4px);
+}
+.card-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:15px;font-weight:700;line-height:1.4}
+.card-body h3 a:hover{color:var(--brand-2)}
+.card-desc{font-size:12.8px;color:var(--text-2);line-height:1.6;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-size:11.5px;padding:2px 8px;border-radius:6px;
+  background:var(--bg-soft);border:1px solid var(--line-soft);color:var(--text-3);
+}
+.card-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:11.8px;color:var(--text-3);border-top:1px dashed var(--line-soft);padding-top:9px;
+}
+.card-meta .heat{color:var(--brand);font-weight:700}
+
+/* 动态列表 */
+.feed{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.feed-item{
+  display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:13px 18px;border-bottom:1px solid var(--line-soft);transition:.15s;
+}
+.feed-item:last-child{border-bottom:0}
+.feed-item:hover{background:var(--panel-2)}
+.feed-item time{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.feed-item strong{font-size:14.2px;font-weight:700;color:#fff;display:block;margin-bottom:2px}
+.feed-item span.sub{font-size:12.6px;color:var(--text-2)}
+.feed-item .badge{
+  font-size:11.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;
+  background:rgba(78,201,255,.1);color:var(--accent);border:1px solid rgba(78,201,255,.28);
+}
+.badge.hot{background:rgba(255,106,61,.12);color:#ff9a72;border-color:rgba(255,106,61,.3)}
+.badge.done{background:rgba(126,224,184,.1);color:var(--accent-2);border-color:rgba(126,224,184,.28)}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat{
+  display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:14px 15px;transition:.16s;
+}
+.cat:hover{border-color:rgba(255,106,61,.45);background:var(--panel-2);transform:translateY(-2px)}
+.cat strong{display:block;font-size:14.5px;margin-bottom:3px;color:#fff}
+.cat span{font-size:12px;color:var(--text-3)}
+.cat em{font-style:normal;display:block;margin-top:7px;font-size:11.5px;color:var(--brand-2)}
+
+/* 深度解析 */
+.deep{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.deep h3{font-size:16.5px;font-weight:800;margin:22px 0 9px;color:#fff;display:flex;gap:9px;align-items:baseline}
+.deep h3:first-child{margin-top:0}
+.deep h3 .idx{font-size:12px;color:var(--brand-2);font-weight:800;letter-spacing:1px}
+.deep p{color:var(--text-2);font-size:14.3px;margin-bottom:10px}
+.deep ul{color:var(--text-2);font-size:14.3px;display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.deep li b{color:#ffd3bd;font-weight:600}
+
+/* 指南 steps */
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{
+  counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:15px 17px;
+}
+.step::before{
+  content:counter(s,decimal-leading-zero);
+  font-size:15px;font-weight:900;color:var(--brand-2);
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(255,176,46,.09);border:1px solid rgba(255,176,46,.26);
+}
+.step h4{font-size:14.5px;font-weight:700;margin-bottom:4px;color:#fff}
+.step p{font-size:13.3px;color:var(--text-2)}
+
+/* FAQ */
+.faq{display:grid;gap:10px}
+details{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:0 17px;transition:.16s;
+}
+details[open]{border-color:#39445a;background:var(--panel-2)}
+summary{
+  list-style:none;cursor:pointer;padding:14px 30px 14px 0;position:relative;
+  font-size:14.4px;font-weight:600;color:#fff;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"＋";position:absolute;right:0;top:13px;font-size:15px;color:var(--brand-2);font-weight:700;
+  transition:.2s;
+}
+details[open] summary::after{content:"－"}
+details p{font-size:13.6px;color:var(--text-2);padding:0 0 15px;line-height:1.75}
+
+/* 评论 */
+.comments{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:13px}
+.cmt{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:14px 15px;display:flex;flex-direction:column;gap:8px;
+}
+.cmt-head{display:flex;align-items:center;gap:9px}
+.avatar{
+  width:29px;height:29px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#1a0c05;
+}
+.cmt-head b{font-size:13px;font-weight:700}
+.cmt-head time{margin-left:auto;font-size:11.5px;color:var(--text-3)}
+.cmt p{font-size:13.2px;color:var(--text-2);line-height:1.65}
+.cmt .on{font-size:11.5px;color:var(--accent);background:rgba(78,201,255,.08);border:1px solid rgba(78,201,255,.22);padding:1px 8px;border-radius:5px;align-self:flex-start}
+
+/* 资讯 */
+.news{display:grid;gap:13px}
+.news-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:12px;transition:.16s;
+}
+.news-item:hover{border-color:#39445a;background:var(--panel-2)}
+.news-item img{width:100%;height:88px;object-fit:cover;border-radius:8px;background:var(--bg-soft)}
+.news-item h4{font-size:14.4px;font-weight:700;margin-bottom:4px}
+.news-item h4 a:hover{color:var(--brand-2)}
+.news-item p{font-size:12.8px;color:var(--text-2);line-height:1.6}
+.news-item time{font-size:11.5px;color:var(--text-3);display:block;margin-top:5px;font-variant-numeric:tabular-nums}
+
+/* 相关推荐 标签索引 */
+.rel-tags{display:flex;flex-wrap:wrap;gap:9px}
+.rel-tags a{
+  font-size:13px;padding:7px 14px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line);color:var(--text-2);transition:.15s;
+}
+.rel-tags a:hover{border-color:rgba(255,106,61,.5);color:#ffb99e;background:rgba(255,106,61,.08)}
+
+/* 排行榜表格 */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.board-row{
+  display:grid;grid-template-columns:44px minmax(0,1fr) 92px 78px 74px;gap:12px;align-items:center;
+  padding:12px 18px;border-bottom:1px solid var(--line-soft);font-size:13.4px;
+}
+.board-row:last-child{border-bottom:0}
+.board-row.head{font-size:12px;color:var(--text-3);letter-spacing:.6px;background:var(--bg-soft);font-weight:700}
+.board-row .no{font-weight:900;color:var(--text-3);font-variant-numeric:tabular-nums}
+.board-row:nth-child(2) .no{color:var(--brand-2)}
+.board-row .name{color:#fff;font-weight:600}
+.board-row .name small{display:block;color:var(--text-3);font-weight:400;font-size:11.5px}
+.board-row .score{color:var(--brand-2);font-weight:800;font-variant-numeric:tabular-nums}
+.board-row .bar{height:5px;border-radius:3px;background:var(--bg-soft);overflow:hidden}
+.board-row .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.board-row .state{font-size:11.5px;color:var(--accent-2);text-align:right}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:22px;border-left:2px solid var(--line);margin-left:6px}
+.tl-item{position:relative;padding-bottom:20px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-29px;top:5px;width:10px;height:10px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--brand);
+}
+.tl-item time{font-size:11.8px;color:var(--brand-2);font-weight:700;letter-spacing:.4px;display:block;margin-bottom:3px}
+.tl-item strong{font-size:14.2px;display:block;margin-bottom:2px}
+.tl-item p{font-size:12.9px;color:var(--text-2)}
+
+/* ============ 页尾 ============ */
+.footer{
+  margin-top:44px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,var(--bg-soft),#0a0d12);
+  padding:38px 0 26px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:28px;
+  max-width:var(--container);margin:0 auto;padding:0 20px;
+}
+.footer-brand .logo{margin-bottom:12px}
+.footer-brand p{font-size:13px;color:var(--text-3);max-width:34ch;line-height:1.75}
+.footer h4{font-size:13px;color:#fff;margin-bottom:12px;letter-spacing:.6px}
+.footer ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.footer ul a{font-size:13px;color:var(--text-3);transition:.15s}
+.footer ul a:hover{color:var(--brand-2)}
+.footer-bottom{
+  max-width:var(--container);margin:26px auto 0;padding:18px 20px 0;
+  border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12.3px;color:var(--text-3);
+}
+
+/* ============ 响应式 ============ */
+@media (max-width:1180px){
+  .portal{grid-template-columns:170px minmax(0,1fr)}
+  .side-right{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
+  .side-right .side-card{margin-bottom:0}
+}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:22px}
+  .hero-visual{justify-content:flex-start}
+  .ring-wrap{width:210px;height:210px}
+  .ring-center b{font-size:25px}
+  .nav{display:none}
+  .menu-btn{display:inline-flex}
+  .nav.open{
+    display:flex;position:absolute;left:12px;right:12px;top:calc(var(--annc-h) + var(--head-h) + 6px);
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:10px;flex-wrap:wrap;box-shadow:var(--shadow);z-index:70;
+  }
+  .header-in{position:relative}
+}
+@media (max-width:860px){
+  .portal{grid-template-columns:1fr}
+  .side-left{order:2}
+  .main-col{order:1}
+  .side-right{order:3}
+  .ch-list{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+  .ch-list a{padding:7px 12px;background:var(--panel-2);border:1px solid var(--line-soft)}
+  .ch-list a .cnt{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:740px){
+  :root{--annc-h:auto;--head-h:58px}
+  .annc{height:auto;padding:7px 14px;font-size:12px;line-height:1.5;flex-wrap:wrap}
+  .hero{padding:24px 20px 22px;border-radius:16px}
+  .hero-stats{gap:18px}
+  .feed-item{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .feed-item time{grid-column:1 / -1;font-size:11.5px}
+  .news-item{grid-template-columns:1fr}
+  .news-item img{height:140px}
+  .board-row{grid-template-columns:32px minmax(0,1fr) 68px;gap:9px;padding:11px 13px}
+  .board-row .bar,.board-row.head .bar{display:none}
+  .board-row .state{display:none}
+  .deep{padding:20px 18px}
+  .footer-grid{grid-template-columns:1fr;gap:22px}
+  .container{padding:0 14px}
+  .header-in{padding:0 14px}
+  .logo-text{font-size:17px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- ============ 吸顶：公告条 + 页头 ============ -->
+<div class="sticky-wrap">
+  <div class="annc" role="status">
+    <span class="dot" aria-hidden="true"></span>
+    <span>本周新增 <b>18 场</b> 赛事 · 冬季创作赛道初赛 12 月 5 日 20:00 开赛 · <a href="#feed">查看赛程</a></span>
+  </div>
+  <header class="header">
+    <div class="header-in">
+      <a class="logo" href="#top" aria-label="每日大赛首页">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0" stop-color="#ff6a3d"/>
+              <stop offset="1" stop-color="#ffb02e"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" stroke="url(#lg1)" stroke-width="2.4"/>
+          <path d="M12 26.5 18.4 11l4.2 9.4 3-5.6L28 26.5" stroke="url(#lg1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="31.4" r="1.9" fill="#ffb02e"/>
+        </svg>
+        <span class="logo-text">每日大赛<em>·</em></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="主导航">
+        <a href="#overview">赛事概览</a>
+        <a href="#featured">当日精选</a>
+        <a href="#feed">最新赛况</a>
+        <a href="#category">赛道分类</a>
+        <a href="#deep">评审解析</a>
+        <a href="#guide">参赛指南</a>
+        <a href="#board">积分榜</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn-ghost" href="#feed">赛程日历</a>
+        <a class="btn btn-primary" href="#category">立即参赛</a>
+        <button class="btn btn-ghost menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">菜单</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- ============ 首屏 ============ -->
+<div class="container" id="top">
+  <section class="hero" aria-labelledby="pageTitle">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-tag">每日开赛 · 公开评分 · 实时榜单</span>
+        <h1 id="pageTitle">每日大赛</h1>
+        <p class="hero-desc">
+          每天一场主题赛事，覆盖<b>短视频创作、文案写作、插画速写、AI 绘图、摄影街拍、即兴配音</b>六大赛道。
+          当日题目 10:00 公布，作品提交截止 23:00，次日 12:00 前公布评审分与观众票选结果。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#category">选择赛道报名</a>
+          <a class="btn btn-ghost" href="#board">查看昨日积分榜</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>18</strong><span>本周赛事场次</span></div>
+          <div><strong>6</strong><span>常设创作赛道</span></div>
+          <div><strong>2,940</strong><span>今日已提交作品</span></div>
+          <div><strong>41</strong><span>在任评审人数</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="82" stroke="#1e2534" stroke-width="15" fill="none"/>
+            <circle cx="100" cy="100" r="82" stroke="#ff6a3d" stroke-width="15" fill="none"
+              stroke-dasharray="515" stroke-dashoffset="128" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="60" stroke="#1e2534" stroke-width="11" fill="none"/>
+            <circle cx="100" cy="100" r="60" stroke="#4ec9ff" stroke-width="11" fill="none"
+              stroke-dasharray="377" stroke-dashoffset="236" stroke-linecap="round"/>
+          </svg>
+          <div class="ring-center">
+            <b>2,940</b>
+            <span>今日提交作品</span>
+            <i>距截止 4 小时 12 分</i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 三栏门户 ============ -->
+  <div class="portal">
+
+    <!-- 左：频道索引 -->
+    <aside class="side-left" aria-label="赛道频道索引">
+      <div class="side-card">
+        <div class="side-title">赛道频道</div>
+        <ul class="ch-list">
+          <li><a class="active" href="#category">短视频创作 <span class="cnt">42</span></a></li>
+          <li><a href="#category">文案写作 <span class="cnt">35</span></a></li>
+          <li><a href="#category">插画速写 <span class="cnt">28</span></a></li>
+          <li><a href="#category">AI 绘图 <span class="cnt">31</span></a></li>
+          <li><a href="#category">摄影街拍 <span class="cnt">24</span></a></li>
+          <li><a href="#category">即兴配音 <span class="cnt">19</span></a></li>
+          <li><a href="#board">积分榜 <span class="cnt">日更</span></a></li>
+          <li><a href="#deep">评审规则 <span class="cnt">解读</span></a></li>
+          <li><a href="#guide">新手起步 <span class="cnt">指南</span></a></li>
+          <li><a href="#news">赛事动态 <span class="cnt">6</span></a></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <div class="side-title">今日题目</div>
+        <p style="font-size:13px;color:var(--text-2);line-height:1.7">
+          <b style="color:#ffb99e">「一分钟里的城市清晨」</b><br>
+          短视频赛道需 60 秒内完成，画面须包含至少两处自然光过渡；文案赛道限 300 字以内。
+        </p>
+        <p style="font-size:11.8px;color:var(--text-3);margin-top:9px">公布于 12 月 3 日 10:00</p>
+      </div>
+    </aside>
+
+    <!-- 中：主内容 -->
+    <main class="main-col">
+
+      <!-- 1. 概览 -->
+      <section class="block" id="overview">
+        <div class="block-head">
+          <h2>赛事概览：每日大赛包含哪些赛道与赛制</h2>
+        </div>
+        <div class="overview">
+          <p>
+            <b>每日大赛</b>是一套按日循环的线上竞赛机制，把创作类任务拆成固定赛道与固定时段，让参赛者每天都能用一场比赛检验状态。
+            现行赛制分为六条常设赛道：短视频创作、文案写作、插画速写、AI 绘图、摄影街拍、即兴配音，每条赛道独立命题、独立评分、独立排名。
+          </p>
+          <p>
+            赛事节奏统一：上午 10:00 公布当日题目，作品在 23:00 前提交，评审在次日 9:00—12:00 之间完成打分，
+            观众票选与评审分按 4:6 加权得出最终名次。每周日为「加时赛」，题目难度提升一档，积分按 1.5 倍计算。
+          </p>
+          <p>
+            当前值得关注的方向有三个：一是短视频赛道的<b>一分钟叙事</b>命题趋势，近两周题目普遍要求限时完成完整起承转合；
+            二是 AI 绘图赛道新增的<b>过程稿审查</b>，要求提交提示词与三次迭代截图；三是摄影街拍赛道的<b>无摆拍条款</b>，
+            被判定摆拍将直接取消当日成绩。
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. 精选内容 -->
+      <section class="block" id="featured">
+        <div class="block-head">
+          <h2>当日精选作品与赛题</h2>
+          <p>按评审初筛分排序，含已完结场次与进行中场次。</p>
+        </div>
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-media">
+              <img src="https://picsum.photos/seed/daily-video-citymorning/400/300" width="400" height="300" loading="lazy" alt="城市清晨短视频赛题画面">
+              <span class="card-type">短视频创作</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">《六点零七分的十字路口》</a></h3>
+              <p class="card-desc">用一个固定机位拍完整段早高峰，靠人流密度变化完成情绪推进。全片 58 秒无剪辑，靠环境声撑住节奏。</p>
+              <div class="tags"><span class="tag">一镜到底</span><span class="tag">环境声</span><span class="tag">限时 60 秒</span></div>
+              <div class="card-meta"><span>评审分 92.4</span><span class="heat">热度 8.7k</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <img src="https://picsum.photos/seed/daily-copy-300words/400/300" width="400" height="300" loading="lazy" alt="三百字文案赛道作品封面">
+              <span class="card-type">文案写作</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">《给早餐摊写一封不寄出的信》</a></h3>
+              <p class="card-desc">287 字，全篇只有一个场景却写出三代人的时间跨度。评审点评其「用具体物件替代抒情」，是本期命题的高分范式。</p>
+              <div class="tags"><span class="tag">命题作文</span><span class="tag">细节叙事</span><span class="tag">300 字限</span></div>
+              <div class="card-meta"><span>评审分 95.1</span><span class="heat">热度 6.2k</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <img src="https://picsum.photos/seed/daily-illust-window/400/300" width="400" height="300" loading="lazy" alt="窗边速写插画作品">
+              <span class="card-type">插画速写</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">《窗台上的第七个杯子》</a></h3>
+              <p class="card-desc">90 分钟限时速写，仅用三种灰色与一支橙笔。构图刻意留出三分之一空白，被评审称为「克制的完成度」。</p>
+              <div class="tags"><span class="tag">限时速写</span><span class="tag">三色限定</span><span class="tag">构图留白</span></div>
+              <div class="card-meta"><span>评审分 89.6</span><span class="heat">热度 5.4k</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <img src="https://picsum.photos/seed/daily-aidraw-process/400/300" width="400" height="300" loading="lazy" alt="AI 绘图过程稿审查截图">
+              <span class="card-type">AI 绘图</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">《旧书店里的雨声》提示词全过程</a></h3>
+              <p class="card-desc">完整提交三次迭代：从杂乱堆叠到单一光源聚焦。过程稿审查通过，是本赛道新规后第一批合规高分作品。</p>
+              <div class="tags"><span class="tag">过程稿审查</span><span class="tag">提示词迭代</span><span class="tag">光影控制</span></div>
+              <div class="card-meta"><span>评审分 90.3</span><span class="heat">热度 7.9k</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <img src="https://picsum.photos/seed/daily-street-nopose/400/300" width="400" height="300" loading="lazy" alt="街拍无摆拍条款作品">
+              <span class="card-type">摄影街拍</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">《等红灯的十二个人》</a></h3>
+              <p class="card-desc">在路口蹲守两小时等到全员不同姿态的一帧。符合无摆拍条款，提交了原片时间戳与连拍序列作为佐证。</p>
+              <div class="tags"><span class="tag">无摆拍</span><span class="tag">连拍序列</span><span class="tag">城市纪实</span></div>
+              <div class="card-meta"><span>评审分 88.9</span><span class="heat">热度 4.8k</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <img src="https://picsum.photos/seed/daily-voice-dub/400/300" width="400" height="300" loading="lazy" alt="即兴配音赛道作品封面">
+              <span class="card-type">即兴配音</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">《三分钟演完一场便利店争执》</a></h3>
+              <p class="card-desc">一人分饰四个角色，靠音色与语速区分人物，全程无背景音乐。评审特别提到其换气位置的处理相当老练。</p>
+              <div class="tags"><span class="tag">一人多角</span><span class="tag">无配乐</span><span class="tag">即兴命题</span></div>
+              <div class="card-meta"><span>评审分 93.7</span><span class="heat">热度 6.6k</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 3. 最新赛况 -->
+      <section class="block" id="feed">
+        <div class="block-head">
+          <h2>最新赛况与开赛动态</h2>
+          <p>按时间倒序，含题目公布、作品提交、评审结束与榜单结算。</p>
+        </div>
+        <div class="feed">
+          <div class="feed-item">
+            <time>12-03 10:00</time>
+            <div><strong>短视频赛道今日题目公布</strong><span class="sub">「一分钟里的城市清晨」，要求含两处自然光过渡，60 秒内完成。</span></div>
+            <span class="badge hot">进行中</span>
+          </div>
+          <div class="feed-item">
+            <time>12-03 09:40</time>
+            <div><strong>AI 绘图赛道过程稿审查结果公示</strong><span class="sub">今日 214 份提交中 31 份因缺少迭代截图被退回补交。</span></div>
+            <span class="badge">规则</span>
+          </div>
+          <div class="feed-item">
+            <time>12-03 08:15</time>
+            <div><strong>冬季创作赛道初赛报名截止倒计时</strong><span class="sub">12 月 5 日 20:00 开赛，六赛道联动积分，前 40 名进入决赛。</span></div>
+            <span class="badge hot">报名中</span>
+          </div>
+          <div class="feed-item">
+            <time>12-02 23:00</time>
+            <div><strong>文案写作赛道昨日作品提交关闭</strong><span class="sub">共收到 1,186 份投稿，命题「给早餐摊写一封不寄出的信」。</span></div>
+            <span class="badge done">已截止</span>
+          </div>
+          <div class="feed-item">
+            <time>12-02 12:00</time>
+            <div><strong>12 月 1 日场次评审分与票选结果公布</strong><span class="sub">即兴配音赛道冠军《三分钟演完一场便利店争执》，加权总分 93.7。</span></div>
+            <span class="badge done">已结算</span>
+          </div>
+          <div class="feed-item">
+            <time>12-02 09:00</time>
+            <div><strong>摄影街拍赛道新增无摆拍条款说明</strong><span class="sub">需提交原片时间戳与连拍序列，判定摆拍者取消当日成绩并扣 5 分。</span></div>
+            <span class="badge">规则</span>
+          </div>
+          <div class="feed-item">
+            <time>12-01 20:00</time>
+            <div><strong>插画速写赛道限时机制调整</strong><span class="sub">提交窗口由 120 分钟缩短至 90 分钟，三色限定规则继续保留。</span></div>
+            <span class="badge">规则</span>
+          </div>
+          <div class="feed-item">
+            <time>12-01 14:30</time>
+            <div><strong>评审团新增 6 位行业评审</strong><span class="sub">分别来自纪录片、广告文案、插画出版与声音设计方向，覆盖全部赛道。</span></div>
+            <span class="badge">公告</span>
+          </div>
+          <div class="feed-item">
+            <time>11-30 22:10</time>
+            <div><strong>短视频赛道「加时赛」题目回顾</strong><span class="sub">难度提升一档，要求 30 秒内完成反转，积分按 1.5 倍结算。</span></div>
+            <span class="badge done">已结算</span>
+          </div>
+          <div class="feed-item">
+            <time>11-30 11:00</time>
+            <div><strong>AI 绘图赛道新增提示词公开要求</strong><span class="sub">获奖作品须公开完整提示词，供社区复现与讨论。</span></div>
+            <span class="badge">规则</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 分类入口 -->
+      <section class="block" id="category">
+        <div class="block-head">
+          <h2>赛道分类入口</h2>
+          <p>按创作形式划分，每类有独立命题库、评分表与历史榜单。</p>
+        </div>
+        <div class="cat-grid">
+          <a class="cat" href="#featured"><strong>短视频创作</strong><span>限时叙事、一镜到底、环境声</span><em>今日 42 场</em></a>
+          <a class="cat" href="#featured"><strong>文案写作</strong><span>命题作文、300 字限、细节叙事</span><em>今日 35 场</em></a>
+          <a class="cat" href="#featured"><strong>插画速写</strong><span>限时速写、三色限定、构图留白</span><em>今日 28 场</em></a>
+          <a class="cat" href="#featured"><strong>AI 绘图</strong><span>过程稿审查、提示词迭代、光影控制</span><em>今日 31 场</em></a>
+          <a class="cat" href="#featured"><strong>摄影街拍</strong><span>无摆拍条款、城市纪实、连拍序列</span><em>今日 24 场</em></a>
+          <a class="cat" href="#featured"><strong>即兴配音</strong><span>一人多角、无配乐、情绪切换</span><em>今日 19 场</em></a>
+          <a class="cat" href="#board"><strong>积分榜与赛季</strong><span>日榜、周榜、冬季赛总积分</span><em>实时结算</em></a>
+          <a class="cat" href="#deep"><strong>评审规则</strong><span>加权算法、扣分项、申诉流程</span><em>规则解读</em></a>
+        </div>
+      </section>
+
+      <!-- 5. 深度解析 -->
+      <section class="block" id="deep">
+        <div class="block-head">
+          <h2>深度解析：六条赛道的评分差异与得分要点</h2>
+        </div>
+        <div class="deep">
+          <h3><span class="idx">01</span>短视频与即兴配音：时间越短，结构权重越高</h3>
+          <p>
+            这两条赛道的共同点是「限时完成完整结构」。评审表里结构完整度占 35%，高于画面质量与音色条件。
+            一分钟以内的作品，观众留给你铺陈的时间不超过 8 秒，因此开场是否直接进入场景，往往决定初筛能否通过。
+            即兴配音则额外考察换气位置与人物区分度，一人多角时若音色接近，即便台词准确也会被扣分。
+          </p>
+          <ul>
+            <li><b>短视频高分共性</b>：第一帧即出现主体，60 秒内完成一次情绪转折，结尾不靠字幕解释。</li>
+            <li><b>配音高分共性</b>：不同角色语速差至少 15%，停顿落在语义单位而非句子末尾。</li>
+            <li><b>常见失分</b>：用背景音乐掩盖节奏问题，评审通常会在备注中指出。</li>
+          </ul>
+
+          <h3><span class="idx">02</span>文案与插画：限字限时下的取舍能力</h3>
+          <p>
+            文案赛道限 300 字，插画赛道限 90 分钟，两者的评分逻辑高度相似——看你在约束条件下舍弃了什么。
+            文案评审最反感形容词堆叠，反而对具体物件、具体动作给分大方；插画评审则关注画面中信息密度的分布，
+            大面积空白若没有视觉锚点，会被视为未完成。
+          </p>
+          <ul>
+            <li><b>文案</b>：一个场景写透，胜过三个场景各写一句；动词优先于形容词。</li>
+            <li><b>插画</b>：三色限定下，先定主色再定对比色，避免三色平均分配。</li>
+            <li><b>共同扣分项</b>：超出字数或时限，按每分钟 / 每十字扣 1 分，累计不超过 8 分。</li>
+          </ul>
+
+          <h3><span class="idx">03</span>AI 绘图与摄影街拍：过程可信度成为新变量</h3>
+          <p>
+            这两条赛道今年都引入了「过程审查」。AI 绘图要求提交提示词与三次迭代截图，摄影街拍要求原片时间戳与连拍序列。
+            评审不再只看终稿，而是判断这个结果是否由可复现的过程产生。过程材料缺失，即使成品出色也只能进入待定区。
+          </p>
+          <ul>
+            <li><b>AI 绘图</b>：迭代截图要体现明确修改意图，三次雷同的微调会被认为无过程。</li>
+            <li><b>摄影街拍</b>：连拍序列需保留前后帧，单张提交视为不满足无摆拍条款。</li>
+            <li><b>申诉窗口</b>：结果公布后 24 小时内可提交补充材料，逾期不再受理。</li>
+          </ul>
+
+          <h3><span class="idx">04</span>加权算法：评审分与观众票选如何合成</h3>
+          <p>
+            最终名次 = 评审分 × 0.6 + 观众票选折算分 × 0.4。观众票选按当日该赛道总票数归一化处理，
+            因此小赛道的高票作品不会因绝对票数少而吃亏。加时赛当日所有分数乘以 1.5，
+            这也是不少选手选择在周日冲榜的原因。
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. 参赛指南 -->
+      <section class="block" id="guide">
+        <div class="block-head">
+          <h2>参赛指南：从选题到提交的判断顺序</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div>
+              <h4>先按自己的熟练度选赛道，不要按奖金选</h4>
+              <p>六条赛道的评分表差异很大。第一次参赛建议从文案或插画入手，约束明确、反馈具体；短视频与配音对设备和状态要求更高，适合已有作品积累的选手。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h4>题目公布后先看评分表，再动笔</h4>
+              <p>当日 10:00 题目与评分表同步公布。评分表中权重最高的两项就是评审的注意力所在，先确认这两项再决定创作方向，比先做完再回头修改效率高得多。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h4>留出至少三分之一时间做过程材料</h4>
+              <p>AI 绘图与摄影街拍的过程审查不可省略。建议在创作中途就保存迭代截图或连拍序列，而不是结束后补做，补做的材料在时间戳上容易被识别。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h4>提交前对照扣分项逐条自查</h4>
+              <p>超时、超字数、缺少过程材料、使用未授权素材，是四类高频扣分项。每条都有明确上限，自查一遍通常能挽回 3—8 分，这在日榜上往往就是名次差。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h4>结果公布后读评审备注，比看名次有用</h4>
+              <p>评审会在备注里写明扣分位置与加分理由。连续读三天同一赛道的备注，基本能摸清这条赛道的隐性偏好，这比研究别人的获奖作品更直接。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section class="block" id="faq">
+        <div class="block-head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>每日大赛一天有几场，什么时候公布题目？</summary>
+            <p>每天固定六场常设赛道赛事，题目统一在上午 10:00 公布，作品提交截止 23:00，次日 9:00—12:00 公布评审分与票选结果。周日为加时赛，题目难度提升一档，积分按 1.5 倍计算。</p>
+          </details>
+          <details>
+            <summary>第一次参赛，从哪条赛道开始比较好？</summary>
+            <p>建议从文案写作或插画速写开始。这两条赛道约束明确（300 字限、90 分钟限），评分表维度少，反馈也最具体。短视频与即兴配音对设备和临场状态要求较高，适合已有一定作品积累后再尝试。</p>
+          </details>
+          <details>
+            <summary>AI 绘图赛道的过程稿审查具体要交什么？</summary>
+            <p>需要提交完整提示词，以及创作过程中至少三次迭代的截图，截图应体现明确的修改意图。三次内容雷同会被判定为无有效过程，作品进入待定区。获奖作品还须公开完整提示词供社区复现。</p>
+          </details>
+          <details>
+            <summary>摄影街拍的无摆拍条款怎么判定？</summary>
+            <p>提交时需附原片时间戳与连拍序列，单张提交视为不满足条款。评审会检查前后帧的人物姿态是否自然过渡。被判定为摆拍的作品取消当日成绩，并在赛季积分中扣 5 分。</p>
+          </details>
+          <details>
+            <summary>评审分和观众票选的比例是多少，加时赛怎么算？</summary>
+            <p>最终名次按评审分占 60%、观众票选折算分占 40% 加权。观众票选按当日该赛道总票数归一化处理，小赛道不会因绝对票数少而处于劣势。加时赛当日所有分数乘以 1.5。</p>
+          </details>
+          <details>
+            <summary>对评审结果有异议可以申诉吗？</summary>
+            <p>可以。结果公布后 24 小时内提交补充材料即可进入复核，逾期不再受理。复核只针对扣分项是否适用、过程材料是否完整两类问题，不重新打分，复核结论一般在 48 小时内反馈。</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 8. 用户评论 -->
+      <section class="block" id="comments">
+        <div class="block-head">
+          <h2>参赛者与观众评论</h2>
+          <p>来自当日赛事讨论区，含正面与中性反馈。</p>
+        </div>
+        <div class="comments">
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ffb02e">林</span><b>林间九号</b><time>12-03</time></div><p>今天短视频题目挺好上手的，固定机位拍人流这个思路我试了一版，但 58 秒无剪辑确实难，中途有辆车停了十几秒直接废掉。</p><span class="on">短视频创作</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#4ec9ff">周</span><b>周末写稿人</b><time>12-03</time></div><p>文案赛道 300 字写一个场景，比想象中难。我第一稿写了三个场景，读一遍发现全是流水账，删到只剩早餐摊才立住。</p><span class="on">文案写作</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#7ee0b8">阿</span><b>阿柚不画画</b><time>12-03</time></div><p>三色限定比限时更折磨人。我一开始三色平均分，画面特别脏，后来把橙色压到只占十分之一，评审分立刻上去了。</p><span class="on">插画速写</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ff6a3d">陈</span><b>陈默的显卡</b><time>12-02</time></div><p>过程稿审查我是支持的，但三次迭代截图这个要求有点机械，有时候前两次就是试错，真正有效的修改只有一次。</p><span class="on">AI 绘图</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#8b9dff">老</span><b>老巷口的猫</b><time>12-02</time></div><p>街拍无摆拍条款加得好，之前榜上好几张明显是约拍还硬说是抓拍。现在要连拍序列，基本杜绝了。</p><span class="on">摄影街拍</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ffb02e">声</span><b>声线练习生</b><time>12-02</time></div><p>一人四角那篇确实强，我反复听了三遍，四个人物的换气习惯都不一样，这个细节一般人不会注意。</p><span class="on">即兴配音</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#4ec9ff">搬</span><b>搬砖的小赵</b><time>12-02</time></div><p>连续参加了十一天，排名一直在 30 名左右上不去。看了评审备注才发现自己每次都超时十几秒，扣分扣得莫名其妙。</p><span class="on">积分榜</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#7ee0b8">南</span><b>南风知我意</b><time>12-01</time></div><p>加时赛 1.5 倍积分有点劝退新人，周日榜单基本被老选手包了。不过换个角度想，平时攒分也挺公平的。</p><span class="on">赛季规则</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ff6a3d">一</span><b>一只柯基</b><time>12-01</time></div><p>插画时限从 120 分钟缩到 90 分钟，我这种画得慢的直接放弃了。希望以后能保留一个长时限的场次。</p><span class="on">插画速写</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#8b9dff">叶</span><b>叶落无声</b><time>12-01</time></div><p>评审备注真的很值得读。我连着看了三天短视频赛道的备注，发现他们特别在意第一帧有没有主体，改了之后初筛就过了。</p><span class="on">评审规则</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ffb02e">小</span><b>小满不吃辣</b><time>11-30</time></div><p>观众票选占四成，感觉有点靠社交关系。不过归一化处理之后确实好一些，小赛道不至于太吃亏。</p><span class="on">加权算法</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#4ec9ff">夜</span><b>夜航船长</b><time>11-30</time></div><p>就是来围观的，每天中午看榜单结算已经成习惯了。昨天配音赛道那个便利店争执真的好笑又厉害。</p><span class="on">观众</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#7ee0b8">豆</span><b>豆子要早睡</b><time>11-29</time></div><p>建议公布一下每条赛道的平均分，现在只知道自己多少分，不知道在什么水平。有个参照会好很多。</p><span class="on">建议</span></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ff6a3d">老</span><b>老张的相机</b><time>11-29</time></div><p>街拍蹲两小时等一帧，这个投入产出比其实不高，但等到了确实爽。昨天那张等红灯我看了很久。</p><span class="on">摄影街拍</span></div>
+        </div>
+      </section>
+
+      <!-- 9. 相关资讯 -->
+      <section class="block" id="news">
+        <div class="block-head">
+          <h2>赛事动态资讯</h2>
+        </div>
+        <div class="news">
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/daily-news-winter/600/400" width="600" height="400" loading="lazy" alt="冬季创作赛道初赛公告配图">
+            <div>
+              <h4><a href="#news">冬季创作赛道初赛 12 月 5 日开赛，六赛道联动积分</a></h4>
+              <p>初赛持续十天，六条赛道积分合并计算，前 40 名进入决赛。决赛题目将在开赛前 24 小时公布。</p>
+              <time>2026-12-03</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/daily-news-aidraw/600/400" width="600" height="400" loading="lazy" alt="AI 绘图提示词公开规则配图">
+            <div>
+              <h4><a href="#news">AI 绘图赛道新增提示词公开要求，获奖作品须可复现</a></h4>
+              <p>新规自 11 月 30 日生效，获奖作品的完整提示词将在赛事页面公示，供社区复现与讨论。</p>
+              <time>2026-12-02</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/daily-news-judge/600/400" width="600" height="400" loading="lazy" alt="评审团扩编公告配图">
+            <div>
+              <h4><a href="#news">评审团扩编至 41 人，新增纪录片与声音设计方向评审</a></h4>
+              <p>新增 6 位评审覆盖短视频、配音与插画赛道，评审周期有望从 3 小时压缩至 2 小时内。</p>
+              <time>2026-12-01</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/daily-news-street/600/400" width="600" height="400" loading="lazy" alt="街拍无摆拍条款说明配图">
+            <div>
+              <h4><a href="#news">摄影街拍无摆拍条款细则更新，连拍序列成必交材料</a></h4>
+              <p>单张提交不再被受理，连拍序列需保留前后帧。判定摆拍将取消当日成绩并扣 5 分。</p>
+              <time>2026-12-01</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/daily-news-illusttime/600/400" width="600" height="400" loading="lazy" alt="插画限时调整公告配图">
+            <div>
+              <h4><a href="#news">插画速写赛道提交窗口缩短至 90 分钟，三色限定保留</a></h4>
+              <p>调整自 12 月 1 日生效。赛事方表示此举为提升当日出稿率，同时保留三色限定以控制变量。</p>
+              <time>2026-11-30</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/daily-news-copy300/600/400" width="600" height="400" loading="lazy" alt="文案赛道命题趋势配图">
+            <div>
+              <h4><a href="#news">文案赛道近两周命题转向「单场景叙事」，形容词堆叠普遍低分</a></h4>
+              <p>从 11 月下旬起，命题明显偏向具体场景与具体物件。评审反馈显示，细节叙事的平均分高出抒情写法 8 分以上。</p>
+              <time>2026-11-29</time>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 10. 相关推荐 -->
+      <section class="block" id="related">
+        <div class="block-head">
+          <h2>延伸方向与相关条目</h2>
+        </div>
+        <div class="rel-tags">
+          <a href="#deep">一分钟叙事结构拆解</a>
+          <a href="#deep">三色限定配色方法</a>
+          <a href="#guide">命题作文的取舍练习</a>
+          <a href="#deep">过程稿审查应对清单</a>
+          <a href="#board">冬季赛总积分走势</a>
+          <a href="#guide">新手第一周参赛路线</a>
+          <a href="#faq">观众票选归一化说明</a>
+          <a href="#deep">加时赛 1.5 倍积分策略</a>
+        </div>
+      </section>
+
+      <!-- 11. 补充板块：积分榜 + 时间线 -->
+      <section class="block" id="board">
+        <div class="block-head">
+          <h2>12 月 2 日场次积分榜</h2>
+          <p>按评审分与观众票选加权后的最终得分排序。</p>
+        </div>
+        <div class="board">
+          <div class="board-row head">
+            <span>名次</span><span>作品 / 赛道</span><span>加权总分</span><span>得分分布</span><span>状态</span>
+          </div>
+          <div class="board-row">
+            <span class="no">01</span>
+            <span class="name">给早餐摊写一封不寄出的信<small>文案写作</small></span>
+            <span class="score">95.1</span>
+            <span class="bar"><i style="width:95%"></i></span>
+            <span class="state">已结算</span>
+          </div>
+          <div class="board-row">
+            <span class="no">02</span>
+            <span class="name">三分钟演完一场便利店争执<small>即兴配音</small></span>
+            <span class="score">93.7</span>
+            <span class="bar"><i style="width:93%"></i></span>
+            <span class="state">已结算</span>
+          </div>
+          <div class="board-row">
+            <span class="no">03</span>
+            <span class="name">六点零七分的十字路口<small>短视频创作</small></span>
+            <span class="score">92.4</span>
+            <span class="bar"><i style="width:92%"></i></span>
+            <span class="state">已结算</span>
+          </div>
+          <div class="board-row">
+            <span class="no">04</span>
+            <span class="name">旧书店里的雨声<small>AI 绘图</small></span>
+            <span class="score">90.3</span>
+            <span class="bar"><i style="width:90%"></i></span>
+            <span class="state">已结算</span>
+          </div>
+          <div class="board-row">
+            <span class="no">05</span>
+            <span class="name">窗台上的第七个杯子<small>插画速写</small></span>
+            <span class="score">89.6</span>
+            <span class="bar"><i style="width:89%"></i></span>
+            <span class="state">已结算</span>
+          </div>
+          <div class="board-row">
+            <span class="no">06</span>
+            <span class="name">等红灯的十二个人<small>摄影街拍</small></span>
+            <span class="score">88.9</span>
+            <span class="bar"><i style="width:88%"></i></span>
+            <span class="state">已结算</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="timeline">
+        <div class="block-head">
+          <h2>一日赛程时间线</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item"><time>10:00</time><strong>当日题目与评分表公布</strong><p>六条赛道同步放出命题，评分表注明各维度权重与扣分上限。</p></div>
+          <div class="tl-item"><time>12:00</time><strong>首批评审预筛开始</strong><p>对已提交作品进行结构完整度初筛，不合格作品会收到系统提示。</p></div>
+          <div class="tl-item"><time>18:00</time><strong>过程材料补交提醒</strong><p>AI 绘图与摄影街拍赛道选手收到过程材料完整性提醒。</p></div>
+          <div class="tl-item"><time>23:00</time><strong>作品提交截止</strong><p>超时提交不进入当日评审，可顺延至次日同赛道。</p></div>
+          <div class="tl-item"><time>次日 09:00—12:00</time><strong>评审打分与票选结算</strong><p>评审分与观众票选按 6:4 加权，结果在 12:00 前公示。</p></div>
+          <div class="tl-item"><time>次日 12:00—24:00</time><strong>申诉窗口开放</strong><p>对扣分项或过程材料判定有异议可提交补充材料，48 小时内反馈。</p></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 右：辅助栏 -->
+    <aside class="side-right" aria-label="辅助信息">
+      <div class="side-card">
+        <div class="side-title">今日热榜</div>
+        <ol class="rank-list">
+          <li><span class="rank-no">1</span><a href="#featured">给早餐摊写一封不寄出的信<span class="meta">文案写作 · 95.1</span></a></li>
+          <li><span class="rank-no">2</span><a href="#featured">三分钟演完一场便利店争执<span class="meta">即兴配音 · 93.7</span></a></li>
+          <li><span class="rank-no">3</span><a href="#featured">六点零七分的十字路口<span class="meta">短视频 · 92.4</span></a></li>
+          <li><span class="rank-no">4</span><a href="#featured">旧书店里的雨声<span class="meta">AI 绘图 · 90.3</span></a></li>
+          <li><span class="rank-no">5</span><a href="#featured">窗台上的第七个杯子<span class="meta">插画速写 · 89.6</span></a></li>
+          <li><span class="rank-no">6</span><a href="#featured">等红灯的十二个人<span class="meta">摄影街拍 · 88.9</span></a></li>
+        </ol>
+      </div>
+      <div class="side-card">
+        <div class="side-title">实时更新流</div>
+        <ul class="update-feed">
+          <li>短视频赛道已提交 1,204 份<time>12-03 14:20</time></li>
+          <li>AI 绘图 31 份被退回补交过程稿<time>12-03 09:40</time></li>
+          <li>冬季赛初赛报名剩余 2 天<time>12-03 08:15</time></li>
+          <li>文案赛道投稿通道已关闭<time>12-02 23:00</time></li>
+          <li>即兴配音冠军作品公布<time>12-02 12:00</time></li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <div class="side-title">评审维度权重</div>
+        <ul class="update-feed">
+          <li>结构完整度 35%<time>短视频 / 配音</time></li>
+          <li>约束完成度 30%<time>文案 / 插画</time></li>
+          <li>过程可复现性 25%<time>AI 绘图 / 街拍</time></li>
+          <li>观众票选 40%<time>全赛道通用</time></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ============ 页尾 ============ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#top" aria-label="每日大赛首页">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" stroke="#ff6a3d" stroke-width="2.4"/>
+          <path d="M12 26.5 18.4 11l4.2 9.4 3-5.6L28 26.5" stroke="#ffb02e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="31.4" r="1.9" fill="#ffb02e"/>
+        </svg>
+        <span class="logo-text">每日大赛<em>·</em></span>
+      </a>
+      <p>每天一场主题赛事，六条常设创作赛道，当日命题、当日提交、次日结算。为创作者提供稳定的练习节奏与可追溯的评分反馈。</p>
+    </div>
+    <div>
+      <h4>赛道</h4>
+      <ul>
+        <li><a href="#category">短视频创作</a></li>
+        <li><a href="#category">文案写作</a></li>
+        <li><a href="#category">插画速写</a></li>
+        <li><a href="#category">AI 绘图</a></li>
+        <li><a href="#category">摄影街拍</a></li>
+        <li><a href="#category">即兴配音</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>赛事</h4>
+      <ul>
+        <li><a href="#feed">最新赛况</a></li>
+        <li><a href="#board">积分榜</a></li>
+        <li><a href="#timeline">赛程时间线</a></li>
+        <li><a href="#news">赛事动态</a></li>
+        <li><a href="#guide">参赛指南</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>规则与帮助</h4>
+      <ul>
+        <li><a href="#deep">评审规则解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#faq">申诉流程</a></li>
+        <li><a href="#related">延伸方向</a></li>
+        <li><a href="#comments">社区评论</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 每日大赛 · 赛事内容与评分为示例数据，仅用于展示赛事机制。</span>
+    <span>赛程以当日题目页公布为准 · 评审结果公示后 24 小时内可申诉</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  if(!btn || !nav) return;
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+      btn.focus();
+    }
+  });
+})();
+</script>
+</body>
+  </html>
